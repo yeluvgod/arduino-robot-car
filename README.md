@@ -2,9 +2,18 @@
 
 [![tests](https://github.com/yeluvgod/arduino-robot-car/actions/workflows/tests.yml/badge.svg)](https://github.com/yeluvgod/arduino-robot-car/actions/workflows/tests.yml)
 
-A small two-wheel-drive car that follows a dark line or avoids obstacles. An Arduino Uno reads the sensors and drives the motors. Python on a laptop decides what to do.
+A small two-wheel-drive car I'm building with an Arduino Uno. The Uno reads the sensors and drives the motors, and Python on a laptop decides what to do. The code covers obstacle avoidance and line following.
 
-**Status:** Version 2 passes its tests and simulation, and the firmware compiles for the Uno. It has not been tested on the car yet.
+## Status
+
+| Part | Now |
+|---|---|
+| Car | Chassis, two motors, Arduino Uno, motor driver and ultrasonic sensor are mounted |
+| IR sensors | Two are mounted facing forward, not wired yet |
+| Obstacle avoidance | Works in simulation; next to test on the car |
+| Line following | Works in simulation; the car still needs three line sensors facing the floor |
+
+The firmware compiles for the Uno. Version 2 has not been run on the car yet.
 
 ## Try it without the car
 
@@ -20,24 +29,26 @@ python -m pytest
 1. Upload `firmware/robot_car/robot_car.ino` with the Arduino IDE.
 2. Lift the wheels off the ground.
 3. Check the sensors first: `python -m robot_car sensors --port COM3`
-4. Then drive: `python -m robot_car line --port COM3 --log run.csv`
+4. Then drive: `python -m robot_car avoid --port COM3 --log run.csv`
 
 Use your own port in place of `COM3`.
 
 ## Wiring
 
+These are the pins the code uses. Check them against your own wiring before you power the motors.
+
 | Part | Arduino pin |
 |---|---|
-| L298N IN1, IN2 (left motor) | 3, 5 |
-| L298N IN3, IN4 (right motor) | 6, 9 |
-| HC-SR04 TRIG, ECHO | 7, 8 |
-| IR sensors left, center, right | A0, A1, A2 |
+| Motor driver inputs, left motor (forward, reverse) | 3, 5 |
+| Motor driver inputs, right motor (forward, reverse) | 6, 9 |
+| Ultrasonic sensor TRIG, ECHO | 7, 8 |
+| Line sensors left, center, right (not on the car yet) | A0, A1, A2 |
 
-Leave the L298N enable jumpers on. Connect the L298N ground to the Arduino ground.
+Any two-motor driver with two inputs per motor should work. If yours has enable jumpers, leave them on. Connect the driver ground to the Arduino ground.
 
 ## How it works
 
-- **Line following:** three IR sensors give an error from -1 (line on the left) to 1 (line on the right). A PD controller turns that into a speed difference between the wheels.
+- **Line following:** three line sensors give an error from -1 (line on the left) to 1 (line on the right). A PD controller turns that into a speed difference between the wheels.
 - **Obstacle avoidance:** drive forward, and when something is within 20 cm, back up and turn right.
 - **Safety:** the Arduino stops the motors if it hears nothing from Python for half a second.
 
@@ -53,6 +64,6 @@ Version 2 was written with help from Claude (AI).
 
 ## Next
 
-- Test on the car and tune the PD gains
-- Add a photo and a video
-- Measure line-following error from the logged data
+- Test obstacle avoidance on the car and add a video
+- Add three line sensors facing the floor
+- Tune the PD gains and measure line-following error from the logged data
