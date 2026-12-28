@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/yeluvgod/arduino-robot-car/actions/workflows/tests.yml/badge.svg)](https://github.com/yeluvgod/arduino-robot-car/actions/workflows/tests.yml)
 
+![Top view of the robot car: Arduino Uno in the middle, motor driver at the back, ultrasonic sensor and two IR sensors at the front](robot-car.jpg)
+
 A small two-wheel-drive car I'm building with an Arduino Uno. The Uno reads the sensors and drives the motors, and Python on a laptop decides what to do. The code covers obstacle avoidance and line following.
 
 ## Status
