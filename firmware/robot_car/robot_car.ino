@@ -1,4 +1,4 @@
-// Robot car firmware for Arduino Uno + L298N + HC-SR04 + 3 IR line sensors.
+// Robot car firmware: Arduino Uno, two-motor driver, ultrasonic sensor, 3 line sensors.
 //
 // Serial, 115200 baud, one command per line:
 //   M,<left>,<right>   set motor speeds, -255..255
